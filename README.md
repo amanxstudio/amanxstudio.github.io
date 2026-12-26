@@ -1,5 +1,5 @@
 # AMAN X STUDIO
-Portfolio website of Aman Gupta. Live: https://amangaming2322-star.github.io/amanxstudio.in/
+Portfolio website of Aman Gupta. Live: https://amanxstudio.github.io/
 
 ## Change the videos
 Open `videos.json`, press the pencil icon, edit, then **Commit changes**. The site updates in 1-2 minutes.
