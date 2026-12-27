@@ -97,7 +97,7 @@
     const mould = $(".vid");
     const cards = list.map((v) => {
       const c = mould.cloneNode(true), i = c.querySelector("img"), n = i.cloneNode(false); c.classList.remove("m");
-      Object.assign(c.dataset, { cat: v.cat, video: v.id, title: v.title }); c.setAttribute("aria-label", "Play video: " + v.title);
+      Object.assign(c.dataset, { cat: v.cat, video: v.id, title: v.title }); c.setAttribute("aria-label", "Play video: " + (v.title || v.cat));
       c.querySelector("em").textContent = v.note || v.cat; c.querySelector("strong").textContent = v.title;
       n.dataset.fb = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`; n.src = `https://i.ytimg.com/vi/${v.id}/oar2.jpg`; i.replaceWith(n); watch(n); return c;
     });
@@ -106,7 +106,7 @@
     bar.replaceChildren(tab("all", "All", true), ...[...new Set(list.map((v) => v.cat))].map((k) => tab(k, k, false)));
   };
   fetch("videos.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject())).then((rows) => {
-    const list = rows.map((v) => ({ id: idOf(v.link), title: v.title || "Video", cat: v.section || "Other", note: v.smallText || "" })).filter((v) => v.id);
+    const list = rows.map((v) => ({ id: idOf(v.link), title: v.title || "", cat: v.section || "Other", note: v.smallText || "" })).filter((v) => v.id);
     if (list.length) build(list);
   }).catch(() => {});
 
@@ -115,7 +115,7 @@
   reel.addEventListener("click", (e) => {
     const v = e.target.closest(".vid"); if (!v) return;
     from = v; const id = encodeURIComponent(v.dataset.video), f = document.createElement("iframe");
-    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`; f.title = v.dataset.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`; f.title = v.dataset.title || v.dataset.cat; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
     fr.replaceChildren(f); $("#mt").textContent = v.dataset.title; $("#ml").href = "https://youtu.be/" + id; modal.showModal();
   });
   $("#mx").onclick = () => modal.close();
